@@ -1,0 +1,13 @@
+services:
+  github-runner:
+    image: myoung34/github-runner:latest
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment: 
+      RUNNER_SCOPE: ${RUNNER_SCOPE}
+      RUNNER_NAME_PREFIX: ${RUNNER_NAME_PREFIX}
+      LABELS: ${LABELS}
+      ORG_NAME: ${ORG_NAME}
+      APP_ID: ${APP_ID}
+      APP_PRIVATE_KEY: ${APP_PRIVATE_KEY}
