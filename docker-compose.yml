@@ -2,6 +2,8 @@ services:
   github-runner:
     image: myoung34/github-runner:latest
     restart: unless-stopped
+    deploy:
+      replicas: 3
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment: 
